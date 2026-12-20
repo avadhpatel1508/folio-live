@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Folio</title>
+  <link rel="stylesheet" href="/client.css">
+  <script defer src="/client.js"></script>
+</head>
+<body>
+  <header>
+    <strong><i data-lucide="layers"></i>Folio</strong>
+    <span id="title">Untitled</span>
+    <span role="status" id="status">Connecting</span>
+    <div id="users"></div>
+    <button id="share"><i data-lucide="link"></i><span>Copy link</span></button>
+  </header>
+  <main>
+    <nav aria-label="Document tools">
+      <button id="undo" title="Undo" disabled><i data-lucide="undo-2"></i></button>
+      <button id="redo" title="Redo" disabled><i data-lucide="redo-2"></i></button>
+      <div class="divider"></div>
+      <button id="smaller" title="Zoom out"><i data-lucide="minus"></i></button>
+      <button id="zoom" title="Reset zoom">100%</button>
+      <button id="larger" title="Zoom in"><i data-lucide="plus"></i></button>
+      <button id="download" title="Download text"><i data-lucide="download"></i></button>
+      <div class="divider"></div>
+      <button id="new" title="New document"><i data-lucide="file-plus"></i><span>New document</span></button>
+    </nav>
+    <article id="editor"></article>
+    <footer><span id="count"></span><span>Plain text</span></footer>
+  </main>
+</body>
+</html>
