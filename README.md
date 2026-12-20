@@ -2,6 +2,16 @@
 
 A small multi-user plain-text editor built with CodeMirror 6, Yjs and WebSockets. Share a room link to edit together, see remote selections and undo your own changes.
 
+## Project retrospective
+
+I built Folio Live with CodeMirror, Yjs, and a Node.js WebSocket server. I chose a CRDT so people could keep typing during a connection drop. Each browser applies edits immediately. When it reconnects, it exchanges missing updates with the server. I kept cursor positions and selections separate from the document because they only matter while someone is editing.
+
+The most revealing test involved two people replacing the same letter while offline. After reconnecting, both saw the same text, but it contained both replacements. Yjs resolved the ordering correctly. Deciding which letter belonged in the sentence still required human judgment.
+
+Mobile testing exposed two problems. My browser test timed out because it looked for the document title in a header hidden on smaller screens. I changed it to check the editable text directly. I also saw two collaborators with identical badges, so I used client IDs to break color ties in each room.
+
+I’d prioritize persistence. A server restart clears every room, and closing an offline tab loses unsent edits. I’d store updates on the server, cache pending edits in the browser, and test recovery after restarting both. Before opening the editor to public use, I’d add authentication and document permissions.
+
 ## Run locally
 
 Use Node.js 22 and npm.
